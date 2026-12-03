@@ -18,7 +18,7 @@ bundle exec rspec
 FARADAY_VERSION="~> 2.13.1" bundle update faraday && bundle exec rspec   # the gemspec's faraday floor
 ```
 
-CI (`.github/workflows/test.yml`) runs the suite on Ruby 3.4 against both ends of the gemspec's faraday range. Keep it green on both before merging.
+CI (`.github/workflows/test.yml`) runs the suite on Ruby 3.4 against both ends of the gemspec's faraday range, on every PR, on pushes to `ruby3`, and weekly (Mondays 09:00 UTC) to catch new faraday releases. Dependabot (`.github/dependabot.yml`) opens a PR when a dependency moves outside the gemspec range. Keep CI green on both ends before merging.
 
 ## Rules
 

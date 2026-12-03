@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     branches: [ruby3]
+  # Weekly, so a breaking in-range faraday release fails here before Maestro picks it up.
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
