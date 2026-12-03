@@ -13,5 +13,6 @@ describe FrOData::Properties::Guid do
     subject.value
   }.call).to eq(guid2) }
 
-  it { expect(subject.url_value).to eq("guid'#{guid}'") }
+  # OData v4 URL literal; the v3 "guid'...'" form broke link navigation (ddf9a52).
+  it { expect(subject.url_value).to eq(guid) }
 end
