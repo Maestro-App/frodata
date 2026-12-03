@@ -2,6 +2,8 @@
 
 FrOData is an OData v4 client gem. This is Maestro-App's fork (from `mjfrey/frodata`, originally `mhs/frodata`); the default and only maintained branch is `ruby3`.
 
+We maintain this fork on purpose (DEV-16411). Upstream `mhs/frodata@ruby3` still calls the private `RackBuilder#adapter_set?` (gone in faraday 2.15) and lacks the `next_page` pagination fix and nil-safe Float/Integer setters that Maestro's imports rely on. Don't point Maestro back at upstream without checking those.
+
 ## Who depends on it
 
 Maestro's iLevel OData imports (`app/services/odata_service.rb`) load it from the Gemfile as `git: 'https://github.com/Maestro-App/frodata.git', branch: 'ruby3'`, locked to a commit in Maestro's `Gemfile.lock`. A merge here changes nothing in Maestro until Maestro runs `bundle lock --update frodata` and ships that.
