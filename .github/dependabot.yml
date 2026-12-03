@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Opens a PR when a dependency (e.g. faraday 3) falls outside the gemspec range, so CI tests it here first.
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: weekly
+    versioning-strategy: widen
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

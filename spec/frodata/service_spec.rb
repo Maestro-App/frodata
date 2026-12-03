@@ -54,6 +54,19 @@ describe FrOData::Service, vcr: {cassette_name: 'service_specs'} do
       expect(service.connection.headers).to include('X-Custom-Header' => 'foo')
     end
 
+    it 'uses the Faraday default adapter when the block sets none' do
+      service = FrOData::Service.new(service_url)
+      expect(service.connection.builder.adapter.klass).to eq(Faraday::Adapter.lookup_middleware(Faraday.default_adapter))
+    end
+
+    it 'keeps an adapter set in the block' do
+      stubs = Faraday::Adapter::Test::Stubs.new
+      service = FrOData::Service.new(service_url) do |conn|
+        conn.adapter :test, stubs
+      end
+      expect(service.connection.builder.adapter.klass).to eq(Faraday::Adapter::Test)
+    end
+
     it 'allows logger to be set via option' do
       logger = Logger.new(STDERR).tap { |l| l.level = Logger::ERROR }
       service = FrOData::Service.new(service_url, logger: logger)

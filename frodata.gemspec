@@ -24,6 +24,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'faraday',  '>= 2.13.1', '< 3'
   spec.add_dependency 'nokogiri', '~> 1.14'
   spec.add_dependency 'andand',   '~> 1.3'
+  spec.add_dependency 'bigdecimal', '>= 3.1'
 
   spec.add_development_dependency 'bundler', '~> 2.2'
   spec.add_development_dependency 'rake', '~> 13'
